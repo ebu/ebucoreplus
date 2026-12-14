@@ -765,6 +765,8 @@ ec:hasCaptioningSource rdf:type owl:ObjectProperty ;
 ec:hasCastMember rdf:type owl:ObjectProperty ;
                  dcterms:description "A member of the cast."@en ;
                  rdfs:label "Cast member"@en ;
+                 owl:deprecated "true"^^xsd:boolean ;
+                 skos:changeNote "Use hasContributor instead"@en ;
                  skos:definition "an owl:ObjectProperty relating an ec:EditorialObject to an ec:CastMember"@en .
 
 
