@@ -228,6 +228,8 @@ ec:applyTo rdf:type owl:ObjectProperty ;
 ec:approvedBy rdf:type owl:ObjectProperty ;
               dcterms:description "The Agent who approved the EditorialObject for publishing. When present, the property acts as a trigger for publishing the EditorialObject."@en ;
               rdfs:label "Agent"@en ;
+              owl:deprecated "true"^^xsd:boolean ;
+              skos:changeNote "Use hasContributor instead"@en ;
               skos:definition "an owl:ObjectProperty relating an ec:EditorialObject to an ec:Agent"@en .
 
 
@@ -1003,6 +1005,8 @@ ec:hasCreativeCommons rdf:type owl:ObjectProperty ;
 ec:hasCreator rdf:type owl:ObjectProperty ;
               dcterms:description "An Agent involved in the creation of the Resource or EditorialObject."@en ;
               rdfs:label "Creator"@en ;
+              owl:deprecated "true"^^xsd:boolean ;
+              skos:changeNote "Use hasContributor instead"@en ;
               skos:definition "an owl:ObjectProperty relating an ec:Artefact or ec:EditorialObject to an ec:Involvement"@en .
 
 
@@ -1010,6 +1014,8 @@ ec:hasCreator rdf:type owl:ObjectProperty ;
 ec:hasCrewMember rdf:type owl:ObjectProperty ;
                  dcterms:description "A member of the crew."@en ;
                  rdfs:label "Crew member"@en ;
+                 owl:deprecated "true"^^xsd:boolean ;
+                 skos:changeNote "Use hasContributor instead"@en ;
                  skos:definition "an owl:ObjectProperty relating an ec:EditorialObject to an ec:CrewMember"@en .
 
 
@@ -1733,6 +1739,8 @@ ec:hasPart rdf:type owl:ObjectProperty ;
 ec:hasParticipatingAgent rdf:type owl:ObjectProperty ;
                          dcterms:description "Identifies the agent participating in the asset."@en ;
                          rdfs:label "Participating agent"@en ;
+                         owl:deprecated "true"^^xsd:boolean ;
+                         skos:changeNote "Use hasContributor instead"@en ;
                          skos:definition "an owl:ObjectProperty relating an ec:Asset to an ec:Agent"@en .
 
 
@@ -1782,6 +1790,8 @@ ec:hasPriority rdf:type owl:ObjectProperty ;
 ec:hasProducer rdf:type owl:ObjectProperty ;
                dcterms:description "The Agent involved in the production of the Resource or EditorialObject."@en ;
                rdfs:label "Producer"@en ;
+               owl:deprecated "true"^^xsd:boolean ;
+               skos:changeNote "Use hasContributor instead"@en ;
                skos:definition "an owl:ObjectProperty relating an ec:EditorialObject to an ec:Agent"@en .
 
 
@@ -1917,6 +1927,8 @@ ec:hasPublicationRegion rdf:type owl:ObjectProperty ;
 ec:hasPublisher rdf:type owl:ObjectProperty ;
                 dcterms:description "An agent involved in the publication of an editorial object."@en ;
                 rdfs:label "Publisher"@en ;
+                owl:deprecated "true"^^xsd:boolean ;
+                skos:changeNote "Use hasContributor instead"@en ;
                 skos:definition "an owl:ObjectProperty relating an ec:EditorialObject to an ec:Involvement"@en .
 
 
@@ -5618,6 +5630,10 @@ ec:Artefact rdf:type owl:Class ;
                             [ rdf:type owl:Restriction ;
                               owl:onProperty ec:hasArtefactSupplier ;
                               owl:allValuesFrom ec:Agent
+                            ] ,
+                            [ rdf:type owl:Restriction ;
+                              owl:onProperty ec:hasContributor ;
+                              owl:allValuesFrom ec:Involvement
                             ] ,
                             [ rdf:type owl:Restriction ;
                               owl:onProperty ec:hasCreator ;
